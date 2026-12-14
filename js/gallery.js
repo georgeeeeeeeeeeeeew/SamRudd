@@ -18,7 +18,7 @@
   var API = 'https://' + PROJECT + '.apicdn.sanity.io/v2024-01-01/data/query/' + DATASET;
 
   var FIELDS =
-    '{"slug":slug.current,title,year,medium,dimensions,series,featured,alt,' +
+    '{"slug":slug.current,title,year,medium,dimensions,series,featured,available,alt,' +
     '"url":photo.asset->url,' +
     '"width":photo.asset->metadata.dimensions.width,' +
     '"height":photo.asset->metadata.dimensions.height,' +
@@ -326,7 +326,19 @@
 
     var visible = [];      // what is currently in the grid, in order
     var lightbox = Lightbox();
-    var activeSeries = 'all';
+
+    /* The same choices as the Paintings dropdown in the menu, which links here
+       as paintings.html?show=<key>. `series` is the CMS category each matches;
+       "available" goes by the "Available to buy" tick box instead. */
+    var FILTERS = [
+      {key: 'all', label: 'All'},
+      {key: 'available', label: 'Available works'},
+      {key: 'landscapes', label: 'Landscapes', series: 'Landscape'},
+      {key: 'woodland', label: 'Woodland', series: 'Woodland'},
+      {key: 'coastline', label: 'Coastline', series: 'Coastal'}
+    ];
+    var requested = new URLSearchParams(location.search).get('show');
+    var active = FILTERS.filter(function (f) { return f.key === requested; })[0] || FILTERS[0];
 
     /* Categories are compared and de-duplicated, so they must be stega-free:
        in the preview each value carries invisible markers, which made nine
@@ -339,8 +351,9 @@
     }
 
     function matching() {
-      if (activeSeries === 'all') return all;
-      return all.filter(function (p) { return seriesOf(p) === activeSeries; });
+      if (active.key === 'all') return all;
+      if (active.key === 'available') return all.filter(function (p) { return p.available === true; });
+      return all.filter(function (p) { return seriesOf(p) === active.series; });
     }
 
     function appendCards(from, list) {
@@ -373,6 +386,13 @@
       var shown = appendCards(0, list);
       lightbox.setItems(visible);
       updateChrome(shown, list.length);
+      if (!list.length) {
+        var empty = document.createElement('li');
+        empty.className = 'gallery-empty';
+        empty.textContent = 'There are no paintings here just now. Please check back soon.';
+        grid.appendChild(empty);
+        if (countEl) countEl.textContent = '';
+      }
     }
 
     if (moreBtn) {
@@ -393,31 +413,25 @@
     }
 
     if (filterBar) {
-      var series = [];
-      all.forEach(function (p) {
-        var name = seriesOf(p);
-        if (name && series.indexOf(name) === -1) series.push(name);
-      });
-
-      // One group is not a choice, so only offer filters when there are two.
-      if (series.length > 1) {
-        filterBar.hidden = false;
-        ['all'].concat(series).forEach(function (name) {
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'filter-btn';
-          btn.textContent = name === 'all' ? 'All' : name;
-          btn.setAttribute('aria-pressed', String(name === 'all'));
-          btn.addEventListener('click', function () {
-            activeSeries = name;
-            filterBar.querySelectorAll('.filter-btn').forEach(function (b) {
-              b.setAttribute('aria-pressed', String(b === btn));
-            });
-            draw();
+      filterBar.hidden = false;
+      FILTERS.forEach(function (f) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'filter-btn';
+        btn.textContent = f.label;
+        btn.setAttribute('aria-pressed', String(f === active));
+        btn.addEventListener('click', function () {
+          active = f;
+          filterBar.querySelectorAll('.filter-btn').forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b === btn));
           });
-          filterBar.appendChild(btn);
+          // Keeps the address in step, so a filtered view can be shared.
+          var url = f.key === 'all' ? location.pathname : location.pathname + '?show=' + f.key;
+          history.replaceState(null, '', url);
+          draw();
         });
-      }
+        filterBar.appendChild(btn);
+      });
     }
 
     draw();

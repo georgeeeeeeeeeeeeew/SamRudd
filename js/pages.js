@@ -178,37 +178,50 @@
   /* --- Courses ----------------------------------------------------------- */
 
   function renderCourses() {
-    var into = document.querySelector('[data-courses]');
-    if (!into) return;
+    var groups = document.querySelectorAll('[data-courses]');
+    if (!groups.length) return;
 
     var groq = '*[_type=="course" && draft != true]|order(startDate asc)' +
-      '{title,startDate,endDate,location,price,description,bookingUrl,soldOut}';
+      '{title,format,startDate,endDate,location,price,description,bookingUrl,soldOut}';
 
     S.query(groq)
       .then(function (rows) {
-        into.textContent = '';
-
         var today = new Date();
         today.setHours(0, 0, 0, 0);
         // A course that has already run is no use to anyone reading the page.
+        // Online courses without a date are self-paced and always stay.
         var open = (rows || []).filter(function (r) {
+          if (!r.startDate) return true;
           var ends = new Date(r.endDate || r.startDate);
           return isNaN(ends) || ends >= today;
         });
 
-        if (!open.length) {
-          S.emptyState(into, 'There are no courses scheduled at the moment. Please check back soon.');
-          return;
-        }
+        groups.forEach(function (into) {
+          var online = into.dataset.courses === 'online';
+          var mine = open.filter(function (r) {
+            var format = S.clean ? S.clean(r.format || '') : (r.format || '');
+            return online ? format === 'Online' : format !== 'Online';
+          });
 
-        var ul = document.createElement('ul');
-        ul.className = 'listing';
-        open.forEach(function (row) { ul.appendChild(courseItem(row)); });
-        into.appendChild(ul);
+          into.textContent = '';
+          if (!mine.length) {
+            S.emptyState(into, online
+              ? 'There are no online courses at the moment. Please check back soon.'
+              : 'There are no in person courses scheduled at the moment. Please check back soon.');
+            return;
+          }
+
+          var ul = document.createElement('ul');
+          ul.className = 'listing';
+          mine.forEach(function (row) { ul.appendChild(courseItem(row)); });
+          into.appendChild(ul);
+        });
       })
       .catch(function (e) {
-        into.textContent = '';
-        S.loadFailed(into, 'courses');
+        groups.forEach(function (into) {
+          into.textContent = '';
+          S.loadFailed(into, 'courses');
+        });
         if (window.console) console.error('Could not load courses:', e);
       });
   }
@@ -219,7 +232,7 @@
 
     var when = document.createElement('p');
     when.className = 'listing__date';
-    when.textContent = S.formatRange(row.startDate, row.endDate);
+    when.textContent = S.formatRange(row.startDate, row.endDate) || 'Start any time';
     li.appendChild(when);
 
     var body = document.createElement('div');

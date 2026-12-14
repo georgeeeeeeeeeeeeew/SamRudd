@@ -8,12 +8,22 @@ export const course = defineType({
   fields: [
     defineField({name: 'title', title: 'Title', type: 'string', validation: (r) => r.required()}),
     defineField({
+      name: 'format',
+      title: 'Format',
+      type: 'string',
+      options: {list: ['In person', 'Online'], layout: 'radio'},
+      initialValue: 'In person',
+      description: 'Which section of the Courses page it appears in.',
+    }),
+    defineField({
       name: 'startDate',
       title: 'Start date',
       type: 'date',
       options: {dateFormat: 'D MMMM YYYY'},
-      description: 'Orders the list. Courses drop off the page once past.',
-      validation: (r) => r.required(),
+      description: 'Orders the list. Courses drop off the page once past. Leave empty for an online course people can start any time.',
+      validation: (r) =>
+        r.custom((value, {document}) =>
+          value || document?.format === 'Online' ? true : 'In person courses need a start date.'),
     }),
     defineField({name: 'endDate', title: 'End date', type: 'date', options: {dateFormat: 'D MMMM YYYY'},
       description: 'Leave empty for a single-day course.'}),

@@ -39,10 +39,23 @@
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
-        <li><a href="paintings.html" aria-current="page">Paintings</a></li>
-        <li><a href="exhibitions.html">Exhibitions</a></li>
-        <li><a href="courses.html">Courses</a></li>
-        <li><a href="studio.html">Studio</a></li>
+        <li><a href="paintings.html?show=available">Available Work</a></li>
+        <li class="has-submenu">
+          <a href="paintings.html" aria-current="page">Artwork Archive</a>
+          <ul class="submenu">
+            <li><a href="paintings.html?show=landscapes">Landscapes</a></li>
+            <li><a href="paintings.html?show=woodland">Woodland</a></li>
+            <li><a href="paintings.html?show=coastline">Coastline</a></li>
+          </ul>
+        </li>
+        <li class="has-submenu">
+          <a href="courses.html">Courses</a>
+          <ul class="submenu">
+            <li><a href="courses.html#one-to-one">Work with me 1-1</a></li>
+            <li><a href="courses.html#online">Online courses</a></li>
+            <li><a href="courses.html#in-person">In person courses</a></li>
+          </ul>
+        </li>
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>

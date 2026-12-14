@@ -84,8 +84,16 @@ export const painting = defineType({
       name: 'series',
       title: 'Category',
       type: 'string',
-      options: {list: ['Coastal', 'Landscape'], layout: 'radio'},
-      description: 'Used by the gallery filters.',
+      options: {list: ['Coastal', 'Landscape', 'Woodland'], layout: 'radio'},
+      description: 'Used by the gallery filters and the Paintings menu.',
+    }),
+
+    defineField({
+      name: 'available',
+      title: 'Available to buy',
+      type: 'boolean',
+      initialValue: false,
+      description: 'Lists this painting under "Available works" in the Paintings menu.',
     }),
 
     // Written by dragging in the Paintings list. Never edited by hand.

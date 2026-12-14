@@ -37,12 +37,66 @@
     });
 
     // The panel is only a panel on narrow screens; reset it when we grow past that.
-    var wide = window.matchMedia('(min-width: 42.0625rem)');
+    var wide = window.matchMedia('(min-width: 60.0625rem)');
     var onChange = function (event) {
       if (event.matches) setOpen(false);
     };
     if (wide.addEventListener) wide.addEventListener('change', onChange);
     else wide.addListener(onChange);
+  }
+
+  /* Home page hero: crossfades through the slides on a timer, with a dot for
+     each. Clicking a dot jumps there and restarts the timer, and the timer
+     holds while the pointer or keyboard focus is on the dots so a choice
+     isn't immediately overridden. */
+  var slides = document.querySelectorAll('.hero__slide');
+  var dotsWrap = document.querySelector('.hero__dots');
+  if (slides.length > 1 && dotsWrap) {
+    var INTERVAL = 6000;
+    var current = 0;
+    var timer = null;
+    var dots = [];
+
+    var show = function (index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach(function (slide, i) {
+        slide.dataset.active = String(i === current);
+      });
+      dots.forEach(function (dot, i) {
+        dot.setAttribute('aria-current', String(i === current));
+      });
+    };
+
+    var stop = function () {
+      clearInterval(timer);
+      timer = null;
+    };
+
+    var start = function () {
+      stop();
+      timer = setInterval(function () { show(current + 1); }, INTERVAL);
+    };
+
+    slides.forEach(function (slide, i) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'hero__dot';
+      dot.setAttribute('aria-label', 'Show image ' + (i + 1) + ' of ' + slides.length);
+      dot.addEventListener('click', function () {
+        show(i);
+        start();
+      });
+      dotsWrap.appendChild(dot);
+      dots.push(dot);
+    });
+
+    dotsWrap.addEventListener('mouseenter', stop);
+    dotsWrap.addEventListener('mouseleave', start);
+    dotsWrap.addEventListener('focusin', stop);
+    dotsWrap.addEventListener('focusout', start);
+
+    show(0);
+    start();
   }
 
   var revealables = document.querySelectorAll('[data-reveal]');

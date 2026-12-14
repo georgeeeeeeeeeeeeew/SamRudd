@@ -78,7 +78,7 @@
 
   --measure: 34rem;
   --shell: none;
-  --shell-pad: clamp(1.25rem, 1.5vw, 1.75rem);
+  --shell-pad: clamp(1.875rem, 4vw, 6rem);
 
   --section-y: clamp(3.5rem, 9vw, 7.5rem);
 
@@ -111,6 +111,12 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+/* Anything given its own display (buttons, flex rows) would otherwise ignore
+   the hidden attribute and stay on screen. */
+[hidden] {
+  display: none !important;
 }
 
 img,
@@ -316,20 +322,19 @@ a {
 
 /* --- Header --------------------------------------------------------------- */
 
-/* Transparent with white type. White needs something dark behind it, so the
-   header floats over the hero on the home page and only gains a dark wash once
-   the page scrolls; pages without a hero have nothing dark to sit on, so they
-   start with the wash. */
+/* White with near-black type. On the home page it starts transparent
+   with white type over the hero, and turns white once the page scrolls. */
 .site-header {
-  --header-ink: #fdfaf6;
+  --header-ink: #1c1916;
+  --header-bg: #fff;
   position: sticky;
   top: 0;
   z-index: 100;
   color: var(--header-ink);
-  background: rgb(28 22 16 / 0.86);
-  backdrop-filter: saturate(1.4) blur(12px);
-  -webkit-backdrop-filter: saturate(1.4) blur(12px);
-  transition: background 0.3s var(--ease);
+  background: var(--header-bg);
+  box-shadow: 0 1px 0 var(--rule);
+  transition: background 0.3s var(--ease), color 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
 }
 
 body[data-page='home'] .site-header {
@@ -338,10 +343,11 @@ body[data-page='home'] .site-header {
   right: 0;
 }
 
-body[data-page='home'] .site-header[data-scrolled='false'] {
+/* An open phone menu is a white panel, so the header goes white with it. */
+body[data-page='home'] .site-header[data-scrolled='false']:not(:has(.site-nav[data-open='true'])) {
+  --header-ink: #fdfaf6;
   background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+  box-shadow: none;
 }
 
 .site-header .shell {
@@ -375,7 +381,7 @@ body[data-page='home'] .site-header[data-scrolled='false'] {
   align-items: center;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 0.4rem clamp(1.25rem, 2.5vw, 2.75rem);
+  gap: 0.4rem clamp(2rem, 4vw, 4.5rem);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -384,12 +390,12 @@ body[data-page='home'] .site-header[data-scrolled='false'] {
 .nav-list a {
   position: relative;
   font-family: 'Times New Roman', Times, serif;
-  font-size: clamp(1.15rem, 2vw, 2.6rem);
+  font-size: clamp(1rem, 1.45vw, 1.9rem);
   font-weight: 400;
   letter-spacing: 0.01em;
   line-height: 1.3;
   text-decoration: none;
-  color: rgb(253 250 246 / 0.8);
+  color: color-mix(in srgb, var(--header-ink) 80%, transparent);
   padding-block: 0.35rem;
   transition: color 0.25s var(--ease);
 }
@@ -415,6 +421,63 @@ body[data-page='home'] .site-header[data-scrolled='false'] {
 .nav-list a:hover::after,
 .nav-list a[aria-current='page']::after {
   transform: scaleX(1);
+}
+
+/* Paintings dropdown. Opens on hover and on keyboard focus, so it needs no
+   script. It is always a white panel, so its links stay dark whatever
+   the header is showing. */
+.has-submenu {
+  position: relative;
+}
+
+.submenu {
+  --header-ink: #1c1916;
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  left: -1.25rem;
+  z-index: 1;
+  min-width: 15rem;
+  margin: 0;
+  padding: 0.6rem 0;
+  list-style: none;
+  background: #fff;
+  box-shadow: 0 0.75rem 2rem rgb(28 22 16 / 0.14), 0 0 0 1px var(--rule);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-0.35rem);
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), visibility 0.2s;
+}
+
+/* Bridges the gap between the word and the panel, so moving the pointer down
+   onto it doesn't close it. */
+.submenu::before {
+  content: '';
+  position: absolute;
+  inset: -0.6rem 0 auto 0;
+  height: 0.6rem;
+}
+
+.has-submenu:hover > .submenu,
+.has-submenu:focus-within > .submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.nav-list .submenu a {
+  display: block;
+  padding: 0.45rem 1.25rem;
+  font-size: clamp(1rem, 1.2vw, 1.4rem);
+  color: var(--header-ink);
+  white-space: nowrap;
+}
+
+.nav-list .submenu a::after {
+  display: none;
+}
+
+.nav-list .submenu a:hover {
+  background: var(--paper);
 }
 
 .nav-toggle {
@@ -459,7 +522,10 @@ body[data-page='home'] .site-header[data-scrolled='false'] {
   .site-nav {
     position: fixed;
     inset: var(--header-h) 0 auto 0;
-    background: rgb(28 22 16 / 0.96);
+    max-height: calc(100svh - var(--header-h));
+    overflow-y: auto;
+    background: var(--header-bg);
+    box-shadow: 0 1px 0 var(--rule);
     padding: var(--space-2) var(--shell-pad) var(--space-4);
     transform: translateY(-100%);
     opacity: 0;
@@ -482,7 +548,7 @@ body[data-page='home'] .site-header[data-scrolled='false'] {
 
   .nav-list li {
     width: 100%;
-    border-bottom: 1px solid rgb(253 250 246 / 0.14);
+    border-bottom: 1px solid var(--rule);
   }
 
   .nav-list li:last-child {
@@ -498,6 +564,36 @@ body[data-page='home'] .site-header[data-scrolled='false'] {
 
   .nav-list a::after {
     display: none;
+  }
+
+  /* In the phone menu the dropdown is simply listed, indented, under
+     Paintings. */
+  .submenu {
+    position: static;
+    min-width: 0;
+    padding: 0 0 var(--space-2) var(--space-3);
+    background: none;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .submenu::before {
+    display: none;
+  }
+
+  .nav-list .submenu li {
+    border-bottom: 0;
+  }
+
+  .nav-list .submenu a {
+    padding: 0.4rem 0;
+    font-size: 1.1rem;
+  }
+
+  .nav-list .submenu a:hover {
+    background: none;
   }
 }
 
@@ -517,35 +613,72 @@ body[data-page='home'] .site-header[data-scrolled='false'] {
   inset: 0;
 }
 
-/* The <picture> needs an explicit height of its own, otherwise the img's
-   height:100% has nothing to resolve against, silently falls back to auto, and
-   the painting stops short of the bottom of the hero on narrower screens. */
-.hero__media picture {
+/* Each slide fills the hero and they sit stacked; only the active one is
+   visible, and the change between them is a crossfade. */
+.hero__slide {
+  position: absolute;
+  inset: 0;
   display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.hero__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  /* Keeps the lighthouse and Sam in frame as the hero crops. */
-  object-position: 70% 35%;
-  /* The blurred placeholder sits behind, so fade the real painting in over it
-     rather than swapping abruptly. */
   opacity: 0;
-  transition: opacity 0.6s var(--ease);
+  transition: opacity 1.2s var(--ease);
 }
 
-.hero__media img[data-loaded='true'] {
+.hero__slide[data-active='true'] {
   opacity: 1;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero__media img {
-    transition: none;
-  }
+.hero__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Weighted towards the lower half, so the grass and Sam sketching stay in
+   frame as the hero crops. */
+.hero__slide:first-child img {
+  object-position: 70% 75%;
+}
+
+.hero__dots {
+  position: absolute;
+  left: 50%;
+  bottom: 0.35rem;
+  z-index: 1;
+  display: flex;
+  gap: 0.25rem;
+  transform: translateX(-50%);
+}
+
+/* The visible dot is small; the button around it is big enough to tap. */
+.hero__dot {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.hero__dot::before {
+  content: '';
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 1px solid #fdfaf6;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 0 0 0.4rem rgb(0 0 0 / 0.35);
+  transition: background 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.hero__dot:hover::before {
+  transform: scale(1.2);
+}
+
+.hero__dot[aria-current='true']::before {
+  background: #fdfaf6;
 }
 
 .hero__media::after {
@@ -584,6 +717,10 @@ body[data-page='home'] .site-header[data-scrolled='false'] {
 .listing-heading {
   font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem);
   margin-bottom: var(--space-4);
+}
+
+.course-group {
+  margin-bottom: var(--space-6);
 }
 
 .listing-heading + .listing {
@@ -702,6 +839,12 @@ body[data-page='home'] .site-header[data-scrolled='false'] {
   gap: var(--space-3);
   margin-top: var(--space-6);
   text-align: center;
+}
+
+.gallery-empty {
+  grid-column: 1 / -1;
+  padding-block: var(--space-5);
+  color: var(--ink-soft);
 }
 
 .gallery-count {

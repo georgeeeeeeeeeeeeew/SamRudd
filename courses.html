@@ -41,10 +41,23 @@
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
-        <li><a href="paintings.html">Paintings</a></li>
-        <li><a href="exhibitions.html">Exhibitions</a></li>
-        <li><a href="courses.html" aria-current="page">Courses</a></li>
-        <li><a href="studio.html">Studio</a></li>
+        <li><a href="paintings.html?show=available">Available Work</a></li>
+        <li class="has-submenu">
+          <a href="paintings.html">Artwork Archive</a>
+          <ul class="submenu">
+            <li><a href="paintings.html?show=landscapes">Landscapes</a></li>
+            <li><a href="paintings.html?show=woodland">Woodland</a></li>
+            <li><a href="paintings.html?show=coastline">Coastline</a></li>
+          </ul>
+        </li>
+        <li class="has-submenu">
+          <a href="courses.html" aria-current="page">Courses</a>
+          <ul class="submenu">
+            <li><a href="courses.html#one-to-one">Work with me 1-1</a></li>
+            <li><a href="courses.html#online">Online courses</a></li>
+            <li><a href="courses.html#in-person">In person courses</a></li>
+          </ul>
+        </li>
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
@@ -60,8 +73,21 @@
     <p class="lede" data-page-lede>Painting courses and workshops run by Sam.</p>
   </section>
 
-  <section class="shell" style="padding-bottom: var(--section-y)">
-    <div data-courses></div>
+  <section class="shell" id="one-to-one" aria-labelledby="one-to-one-heading">
+    <h2 class="listing-heading" id="one-to-one-heading">Work with me 1-1</h2>
+    <div class="course-group">
+      <p class="lede">For one-to-one sessions with Sam, please <a class="link" href="contact.html">get in touch</a> to talk through what you would like to work on.</p>
+    </div>
+  </section>
+
+  <section class="shell" id="online" aria-labelledby="online-heading">
+    <h2 class="listing-heading" id="online-heading">Online courses</h2>
+    <div class="course-group" data-courses="online"></div>
+  </section>
+
+  <section class="shell" id="in-person" aria-labelledby="in-person-heading" style="padding-bottom: var(--section-y)">
+    <h2 class="listing-heading" id="in-person-heading">In person courses</h2>
+    <div class="course-group" data-courses="in-person"></div>
   </section>
 
 

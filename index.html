@@ -52,10 +52,23 @@
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
-        <li><a href="paintings.html">Paintings</a></li>
-        <li><a href="exhibitions.html">Exhibitions</a></li>
-        <li><a href="courses.html">Courses</a></li>
-        <li><a href="studio.html">Studio</a></li>
+        <li><a href="paintings.html?show=available">Available Work</a></li>
+        <li class="has-submenu">
+          <a href="paintings.html">Artwork Archive</a>
+          <ul class="submenu">
+            <li><a href="paintings.html?show=landscapes">Landscapes</a></li>
+            <li><a href="paintings.html?show=woodland">Woodland</a></li>
+            <li><a href="paintings.html?show=coastline">Coastline</a></li>
+          </ul>
+        </li>
+        <li class="has-submenu">
+          <a href="courses.html">Courses</a>
+          <ul class="submenu">
+            <li><a href="courses.html#one-to-one">Work with me 1-1</a></li>
+            <li><a href="courses.html#online">Online courses</a></li>
+            <li><a href="courses.html#in-person">In person courses</a></li>
+          </ul>
+        </li>
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
@@ -67,16 +80,56 @@
 
   <section class="hero">
     <div class="hero__media">
-      <picture>
+      <picture class="hero__slide" data-active="true">
         <source type="image/webp" sizes="100vw" srcset="images/site/hero-800.webp 800w, images/site/hero-1537.webp 1537w">
         <img src="images/site/hero-1537.jpg" sizes="100vw"
           srcset="images/site/hero-800.jpg 800w, images/site/hero-1537.jpg 1537w"
           alt="Sam sketching in the dune grass on a sunlit beach, a white lighthouse on the headland behind."
-          width="1537" height="1023" fetchpriority="high" data-loaded="true">
+          width="1537" height="1023" fetchpriority="high">
+      </picture>
+      <picture class="hero__slide">
+        <img src="https://cdn.sanity.io/images/3zrcphqr/production/2db3c0d8b600c95f3dca25b89a03d39b80a89c5d-2930x2157.jpg?w=1600&amp;q=80&amp;auto=format" sizes="100vw"
+          srcset="https://cdn.sanity.io/images/3zrcphqr/production/2db3c0d8b600c95f3dca25b89a03d39b80a89c5d-2930x2157.jpg?w=800&amp;q=80&amp;auto=format 800w, https://cdn.sanity.io/images/3zrcphqr/production/2db3c0d8b600c95f3dca25b89a03d39b80a89c5d-2930x2157.jpg?w=1600&amp;q=80&amp;auto=format 1600w, https://cdn.sanity.io/images/3zrcphqr/production/2db3c0d8b600c95f3dca25b89a03d39b80a89c5d-2930x2157.jpg?w=2400&amp;q=80&amp;auto=format 2400w"
+          alt="Boats at the Cove, a painting by Sam Rudd" width="2930" height="2157" loading="lazy" decoding="async">
+      </picture>
+      <picture class="hero__slide">
+        <img src="https://cdn.sanity.io/images/3zrcphqr/production/b9d4acd749f4af48332678882b3506b9cb9be1e1-2714x2608.jpg?w=1600&amp;q=80&amp;auto=format" sizes="100vw"
+          srcset="https://cdn.sanity.io/images/3zrcphqr/production/b9d4acd749f4af48332678882b3506b9cb9be1e1-2714x2608.jpg?w=800&amp;q=80&amp;auto=format 800w, https://cdn.sanity.io/images/3zrcphqr/production/b9d4acd749f4af48332678882b3506b9cb9be1e1-2714x2608.jpg?w=1600&amp;q=80&amp;auto=format 1600w, https://cdn.sanity.io/images/3zrcphqr/production/b9d4acd749f4af48332678882b3506b9cb9be1e1-2714x2608.jpg?w=2400&amp;q=80&amp;auto=format 2400w"
+          alt="Farmlands, a painting by Sam Rudd" width="2714" height="2608" loading="lazy" decoding="async">
+      </picture>
+      <picture class="hero__slide">
+        <img src="https://cdn.sanity.io/images/3zrcphqr/production/7ea33a7d836726d98b26d0a41620457183c08c0b-2828x2382.jpg?w=1600&amp;q=80&amp;auto=format" sizes="100vw"
+          srcset="https://cdn.sanity.io/images/3zrcphqr/production/7ea33a7d836726d98b26d0a41620457183c08c0b-2828x2382.jpg?w=800&amp;q=80&amp;auto=format 800w, https://cdn.sanity.io/images/3zrcphqr/production/7ea33a7d836726d98b26d0a41620457183c08c0b-2828x2382.jpg?w=1600&amp;q=80&amp;auto=format 1600w, https://cdn.sanity.io/images/3zrcphqr/production/7ea33a7d836726d98b26d0a41620457183c08c0b-2828x2382.jpg?w=2400&amp;q=80&amp;auto=format 2400w"
+          alt="Summer Days, a painting by Sam Rudd" width="2828" height="2382" loading="lazy" decoding="async">
+      </picture>
+      <picture class="hero__slide">
+        <img src="https://cdn.sanity.io/images/3zrcphqr/production/fa3875faaf17d62d5618274e89975018d87178c9-4558x5710.jpg?w=1600&amp;q=80&amp;auto=format" sizes="100vw"
+          srcset="https://cdn.sanity.io/images/3zrcphqr/production/fa3875faaf17d62d5618274e89975018d87178c9-4558x5710.jpg?w=800&amp;q=80&amp;auto=format 800w, https://cdn.sanity.io/images/3zrcphqr/production/fa3875faaf17d62d5618274e89975018d87178c9-4558x5710.jpg?w=1600&amp;q=80&amp;auto=format 1600w, https://cdn.sanity.io/images/3zrcphqr/production/fa3875faaf17d62d5618274e89975018d87178c9-4558x5710.jpg?w=2400&amp;q=80&amp;auto=format 2400w"
+          alt="Church by the Sea, a painting by Sam Rudd" width="4558" height="5710" loading="lazy" decoding="async">
+      </picture>
+      <picture class="hero__slide">
+        <source type="image/webp" sizes="100vw" srcset="images/site/hero/painting-1-800.webp 800w, images/site/hero/painting-1-1280.webp 1280w">
+        <img src="images/site/hero/painting-1-1280.jpg" sizes="100vw"
+          srcset="images/site/hero/painting-1-800.jpg 800w, images/site/hero/painting-1-1280.jpg 1280w"
+          alt="An abstract landscape painting by Sam Rudd" width="1280" height="1450" loading="lazy" decoding="async">
+      </picture>
+      <picture class="hero__slide">
+        <source type="image/webp" sizes="100vw" srcset="images/site/hero/painting-2-800.webp 800w, images/site/hero/painting-2-1475.webp 1475w">
+        <img src="images/site/hero/painting-2-1475.jpg" sizes="100vw"
+          srcset="images/site/hero/painting-2-800.jpg 800w, images/site/hero/painting-2-1475.jpg 1475w"
+          alt="An abstract landscape painting by Sam Rudd" width="1475" height="1125" loading="lazy" decoding="async">
+      </picture>
+      <picture class="hero__slide">
+        <source type="image/webp" sizes="100vw" srcset="images/site/hero/painting-3-800.webp 800w, images/site/hero/painting-3-1645.webp 1645w">
+        <img src="images/site/hero/painting-3-1645.jpg" sizes="100vw"
+          srcset="images/site/hero/painting-3-800.jpg 800w, images/site/hero/painting-3-1645.jpg 1645w"
+          alt="An abstract landscape painting by Sam Rudd" width="1645" height="2000"
+          style="object-position: 50% 50%" loading="lazy" decoding="async">
       </picture>
     </div>
 
     <h1 class="visually-hidden">Sam Rudd, painter</h1>
+    <div class="hero__dots" role="group" aria-label="Choose a hero image"></div>
   </section>
 
   <section class="section shell" aria-labelledby="featured-heading">
