@@ -326,9 +326,6 @@
           // The enquiry form falls back to the visitor's email app.
           if (window.SamRuddContact) window.SamRuddContact.setEmail(doc.email);
         }
-
-        var ig = document.querySelector('[data-contact-instagram]');
-        if (ig && doc.instagramUrl) ig.href = doc.instagramUrl;
       })
       .catch(function (e) {
         if (window.console) console.error('Could not load contact details:', e);

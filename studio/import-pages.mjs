@@ -53,7 +53,7 @@ const docs = [
     lede: 'For exhibition, press and other professional enquiries, please get in touch. Sam reads every message and usually replies within a few days.',
     email: 'hello@samrudd.co.uk',
     location: 'United Kingdom',
-    instagramUrl: 'https://www.instagram.com/',
+    links: [{_key: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/'}],
     galleryNote:
       "For enquiries relating to the purchase or availability of paintings, please contact Sam's partnered gallery directly.",
   },

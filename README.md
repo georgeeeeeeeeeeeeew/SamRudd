@@ -68,7 +68,8 @@ than `X-Frame-Options`, because the latter cannot allowlist another origin: its
 `ALLOW-FROM` value is deprecated and ignored. Without this the Preview tab shows
 a blank panel once the site is on Vercel.
 
-`js/gallery.js` queries the paintings, `js/hero.js` fills in the home page hero,
+`js/gallery.js` queries the paintings (the home page hero is a fixed photo in
+`index.html`, not from the CMS),
 and `js/pages.js` fills in everything else: About, Studio, Exhibitions, Courses,
 the contact details and the home page's text sections. `js/content.js` holds the
 shared query helper and a small renderer for Sanity's rich text, which arrives as
@@ -173,7 +174,6 @@ index.html  paintings.html  about.html  contact.html  404.html
 exhibitions.html  courses.html  studio.html   empty placeholders, noindex
 css/style.css               colours, type and layout, all the design lives here
 js/gallery.js               queries Sanity, builds the grids, runs the lightbox
-js/hero.js                  fills the home page hero from Sanity
 js/main.js                  header, mobile menu, scroll reveals
 studio/                     the Sanity Studio: schema, config, one-off importer
 images/paintings/           archive of the artwork as it was before the move

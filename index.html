@@ -46,10 +46,7 @@
 
 <header class="site-header">
   <div class="shell">
-    <a class="wordmark" href="index.html" aria-current="page">
-      <img src="images/site/logo-signature.png" alt="Sam Rudd, painter"
-           width="371" height="163" fetchpriority="high">
-    </a>
+    <a class="wordmark" href="index.html" aria-current="page">Sam Rudd</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
       <span></span><span></span>
     </button>
@@ -69,16 +66,17 @@
 <main id="main">
 
   <section class="hero">
-    <div class="hero__media"></div>
-
-    <div class="hero__inner shell">
-      <h1 class="hero__title">Contemporary<br>landscape painting</h1>
-      <p class="hero__tagline">Inspired by the British landscape, from quiet stretches of coast to the colours and textures of the countryside.</p>
-      <div class="hero__actions">
-        <a class="link-arrow" href="paintings.html" data-label="viewGallery">View the gallery</a>
-      </div>
-      <p class="hero__caption"></p>
+    <div class="hero__media">
+      <picture>
+        <source type="image/webp" sizes="100vw" srcset="images/site/hero-800.webp 800w, images/site/hero-1537.webp 1537w">
+        <img src="images/site/hero-1537.jpg" sizes="100vw"
+          srcset="images/site/hero-800.jpg 800w, images/site/hero-1537.jpg 1537w"
+          alt="Sam sketching in the dune grass on a sunlit beach, a white lighthouse on the headland behind."
+          width="1537" height="1023" fetchpriority="high" data-loaded="true">
+      </picture>
     </div>
+
+    <h1 class="visually-hidden">Sam Rudd, painter</h1>
   </section>
 
   <section class="section shell" aria-labelledby="featured-heading">
@@ -128,8 +126,6 @@
   <div class="shell">
     <div class="site-footer__top">
       <div>
-        <img class="site-footer__lockup" src="images/site/logo-lockup.png"
-             alt="" width="516" height="237" loading="lazy" decoding="async">
         <h2 data-footer-heading>Enquiries welcome</h2>
         <p class="site-footer__note" data-footer-note>For exhibition, press and other professional enquiries, please get in touch.</p>
         <p style="margin-top: var(--space-3)"><a class="link-arrow" href="contact.html" data-label="contact">Contact Sam</a></p>
@@ -155,7 +151,6 @@
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 <script src="js/content.js"></script>
 <script src="js/visual-editing.js" defer></script>
-<script src="js/hero.js"></script>
 <script src="js/gallery.js"></script>
 <script src="js/pages.js" defer></script>
 <script src="js/main.js" defer></script>
