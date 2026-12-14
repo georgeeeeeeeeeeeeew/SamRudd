@@ -68,9 +68,9 @@
 <main id="main">
 
   <section class="page-head shell">
-    <span class="eyebrow" data-page-eyebrow>Courses</span>
-    <h1 data-page-heading>Courses</h1>
-    <p class="lede" data-page-lede>Painting courses and workshops run by Sam.</p>
+    <span class="eyebrow">Courses</span>
+    <h1>Courses</h1>
+    <p class="lede">Loosen the Landscape: Land &amp; Sea with Sam Rudd is now live on Arteway.</p>
   </section>
 
   <section class="shell" id="one-to-one" aria-labelledby="one-to-one-heading">
@@ -80,14 +80,32 @@
     </div>
   </section>
 
+  <!-- To add a course, put this inside the section's <ul class="listing">
+         (and remove the "no courses" sentence):
+      <li class="listing__item">
+        <p class="listing__date">12 to 14 June 2027</p>
+        <div>
+          <h3 class="listing__title">Course title</h3>
+          <p class="listing__meta">Location · £120 a day</p>
+          <div class="listing__note"><p>A short description.</p></div>
+          <p style="margin-top: var(--space-2)"><a class="link-arrow" href="https://booking-link" target="_blank" rel="noopener">Book a place</a></p>
+        </div>
+      </li>
+    -->
   <section class="shell" id="online" aria-labelledby="online-heading">
     <h2 class="listing-heading" id="online-heading">Online courses</h2>
-    <div class="course-group" data-courses="online"></div>
+    <div class="course-group">
+      <ul class="listing"></ul>
+      <p class="lede">There are no online courses at the moment. Please check back soon.</p>
+    </div>
   </section>
 
   <section class="shell" id="in-person" aria-labelledby="in-person-heading" style="padding-bottom: var(--section-y)">
     <h2 class="listing-heading" id="in-person-heading">In person courses</h2>
-    <div class="course-group" data-courses="in-person"></div>
+    <div class="course-group">
+      <ul class="listing"></ul>
+      <p class="lede">There are no in person courses scheduled at the moment. Please check back soon.</p>
+    </div>
   </section>
 
 
@@ -97,9 +115,9 @@
   <div class="shell">
     <div class="site-footer__top">
       <div>
-        <h2 data-footer-heading>Enquiries welcome</h2>
-        <p class="site-footer__note" data-footer-note>For exhibition, press and other professional enquiries, please get in touch.</p>
-        <p style="margin-top: var(--space-3)"><a class="link-arrow" href="contact.html" data-label="contact">Contact Sam</a></p>
+        <h2>Enquiries welcome</h2>
+        <p class="site-footer__note">For exhibition, press and other professional enquiries, please get in touch.</p>
+        <p style="margin-top: var(--space-3)"><a class="link-arrow" href="contact.html">Contact Sam</a></p>
       </div>
       <nav aria-label="Footer">
         <ul class="footer-links">
@@ -114,16 +132,12 @@
     </div>
     <div class="site-footer__base">
       <p>© <span id="year">2026</span> Sam Rudd. All rights reserved.</p>
-      <p data-footer-tagline>Contemporary British landscape painter</p>
+      <p>Contemporary British landscape painter</p>
     </div>
   </div>
 </footer>
 
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-<script src="js/content.js"></script>
-<script src="js/visual-editing.js" defer></script>
-<script src="js/pages.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>
-<!-- build 20260818050228 -->

@@ -1,0 +1,183 @@
+[
+  {
+    "slug": "summer-days",
+    "title": "Summer Days",
+    "year": "2026",
+    "medium": "Acrylic & oil on canvas",
+    "dimensions": "100 x 120 cm",
+    "category": "Landscape",
+    "featured": true,
+    "available": false,
+    "description": "Luminous, loose and unmistakably English — a summer landscape suggested rather than described.\nThe hush of an English afternoon at its warmest — hedgerows dissolving into shimmer, distance turning into pure colour. Celadon, mint and chalk-cream laid in thin veils, with deep ultramarine arriving where the eye needs somewhere to rest. A gate in five scored lines, a treeline in a single mark, a drip left exactly where it fell. Nothing described, everything suggested — the kind of painting that keeps giving something new each time you walk past it.",
+    "image": "images/paintings/summer-days/summer-days",
+    "widths": [
+      400,
+      800,
+      1200,
+      1600
+    ],
+    "width": 1600,
+    "height": 1348
+  },
+  {
+    "slug": "through-dunes",
+    "title": "Through the Dunes",
+    "category": "Coastal",
+    "featured": false,
+    "available": false,
+    "description": "A dune landscape worked in cream, chalk blue and olive, with thin runs of paint falling down the surface like rain.",
+    "image": "images/paintings/through-dunes/through-dunes",
+    "widths": [
+      400,
+      485
+    ],
+    "width": 485,
+    "height": 480
+  },
+  {
+    "slug": "farmlands",
+    "title": "Farmlands",
+    "year": "2025",
+    "medium": "Acrylic on canvas",
+    "dimensions": "120 x 120 cm",
+    "category": "Landscape",
+    "featured": false,
+    "available": false,
+    "description": "A deep green valley of layered fields and hedgerows, with flashes of rust and lilac among the greens.",
+    "image": "images/paintings/farmlands/farmlands",
+    "widths": [
+      400,
+      800,
+      1200,
+      1600
+    ],
+    "width": 1600,
+    "height": 1538
+  },
+  {
+    "slug": "fields-on-hill",
+    "title": "Fields on the Hill",
+    "category": "Landscape",
+    "featured": true,
+    "available": false,
+    "description": "A patchwork hillside of pink, green and yellow fields, with fence posts running along the ridge under a pale sky.",
+    "image": "images/paintings/fields-on-hill/fields-on-hill",
+    "widths": [
+      400,
+      615
+    ],
+    "width": 615,
+    "height": 480
+  },
+  {
+    "slug": "summit",
+    "title": "Summit",
+    "year": "2025",
+    "medium": "Oil on canvas",
+    "dimensions": "80 x 80 cm",
+    "category": "Landscape",
+    "featured": true,
+    "available": false,
+    "description": "A hillside seen in high summer, pared back to blocks of colour and a few decisive lines. Soft sage and moss greens build the slope, interrupted by a broad pale passage falling through the centre — chalk, or a track, or simply the light itself. Dusty rose and terracotta warm the edges; a band of olive marks the ridge against a quiet, near-white sky.\n\nThe detail is kept deliberately sparse. A scatter of small green dabs suggests hedgerow. Thin drawn lines trail down like fence wire or the memory of a path, and a handful of scored marks in the lower field hint at a gate. Nothing is described in full, and the eye completes it.\n\nBelow, a wide expanse of pale yellow-green opens the foreground and lets the whole composition breathe — the summit held at a distance, exactly as it feels from the bottom of the climb.",
+    "image": "images/paintings/summit/summit",
+    "widths": [
+      400,
+      800,
+      998
+    ],
+    "width": 998,
+    "height": 1000
+  },
+  {
+    "slug": "saint-sand-sea",
+    "title": "Saint, Sand and Sea",
+    "category": "Coastal",
+    "featured": false,
+    "available": false,
+    "description": "A pale dune rising to a ridge, painted in soft pinks and cream with olive grasses and scattered dark marks.",
+    "image": "images/paintings/saint-sand-sea/saint-sand-sea",
+    "widths": [
+      400,
+      481
+    ],
+    "width": 481,
+    "height": 606
+  },
+  {
+    "slug": "church-by-the-sea",
+    "title": "Church by the Sea",
+    "year": "2026",
+    "medium": "Acrylic & oil on canvas",
+    "dimensions": "100 x 80 cm",
+    "category": "Coastal",
+    "featured": true,
+    "available": false,
+    "description": "A small pale church on a far shore across still water, seen over deep green marshland flecked with wildflowers.",
+    "image": "images/paintings/church-by-the-sea/church-by-the-sea",
+    "widths": [
+      400,
+      800,
+      1200,
+      1600
+    ],
+    "width": 1600,
+    "height": 2004
+  },
+  {
+    "slug": "blue-boats",
+    "title": "Blue Boats",
+    "year": "2026",
+    "category": "Coastal",
+    "featured": true,
+    "available": false,
+    "description": "Two blue rowing boats drawn up on pale sand, with cottages and dark trees on the bank behind them.",
+    "image": "images/paintings/blue-boats/blue-boats",
+    "widths": [
+      400,
+      800,
+      1200,
+      1280
+    ],
+    "width": 1280,
+    "height": 956
+  },
+  {
+    "slug": "boats-at-cove",
+    "title": "Boats at the Cove",
+    "year": "2025",
+    "medium": "Mixed media on canvas",
+    "dimensions": "100 x 80 cm",
+    "category": "Coastal",
+    "featured": true,
+    "available": false,
+    "description": "A pink and a grey-green boat resting on soft pink sand below a headland of white cottages, with green sea beyond.",
+    "image": "images/paintings/boats-at-cove/boats-at-cove",
+    "widths": [
+      400,
+      800,
+      1200,
+      1600
+    ],
+    "width": 1600,
+    "height": 1178
+  },
+  {
+    "slug": "spring-field",
+    "title": "Spring Field",
+    "year": "2025",
+    "medium": "Acrylic on canvas",
+    "dimensions": "80 x 80 cm",
+    "category": "Landscape",
+    "featured": false,
+    "available": false,
+    "description": "Spring Fields\n\nA wooded ridge rolls across the upper canvas in deep, layered greens — massed and moving, more weather than foliage — under a sky washed in soft pink and pale blue. Below, the land tips forward into a wide expanse of pale mint and duck-egg, opened up with sweeping strokes that let the ground breathe.\n\nPaint has been allowed to run: fine green drips fall from the treeline into the field, left exactly where they landed. Small white and pink blossoms gather at the lower left, and a scatter of coral and magenta lifts through the pale foreground — the first colour of the season arriving quietly.\n\nLoose, atmospheric, and unmistakably English in spring.",
+    "image": "images/paintings/spring-field/spring-field",
+    "widths": [
+      400,
+      800,
+      1066
+    ],
+    "width": 1066,
+    "height": 1074
+  }
+]

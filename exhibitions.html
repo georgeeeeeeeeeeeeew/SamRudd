@@ -68,13 +68,26 @@
 <main id="main">
 
   <section class="page-head shell">
-    <span class="eyebrow" data-page-eyebrow>Exhibitions</span>
-    <h1 data-page-heading>Exhibitions</h1>
-    <p class="lede" data-page-lede>Where Sam's paintings can be seen, and where they have been shown before.</p>
+    <span class="eyebrow">Exhibitions</span>
+    <h1>Exhibitions</h1>
+    <p class="lede">Where Sam's paintings can be seen, and where they have been shown before.</p>
   </section>
 
   <section class="shell" style="padding-bottom: var(--section-y)">
-    <div data-exhibitions></div>
+    <!-- To add an exhibition, put this inside <ul class="listing">
+         (and remove the "no exhibitions" sentence). Use a
+         <h2 class="listing-heading">Past exhibitions</h2> and a second list for older ones.
+      <li class="listing__item">
+        <p class="listing__date">3 to 28 May 2027</p>
+        <div>
+          <h3 class="listing__title">Exhibition title</h3>
+          <p class="listing__meta">Gallery name · Town</p>
+          <p style="margin-top: var(--space-2)"><a class="link-arrow" href="https://gallery-link" target="_blank" rel="noopener">More details</a></p>
+        </div>
+      </li>
+    -->
+    <ul class="listing"></ul>
+    <p class="lede">There are no exhibitions listed at the moment. Please check back soon.</p>
   </section>
 
 
@@ -84,9 +97,9 @@
   <div class="shell">
     <div class="site-footer__top">
       <div>
-        <h2 data-footer-heading>Enquiries welcome</h2>
-        <p class="site-footer__note" data-footer-note>For exhibition, press and other professional enquiries, please get in touch.</p>
-        <p style="margin-top: var(--space-3)"><a class="link-arrow" href="contact.html" data-label="contact">Contact Sam</a></p>
+        <h2>Enquiries welcome</h2>
+        <p class="site-footer__note">For exhibition, press and other professional enquiries, please get in touch.</p>
+        <p style="margin-top: var(--space-3)"><a class="link-arrow" href="contact.html">Contact Sam</a></p>
       </div>
       <nav aria-label="Footer">
         <ul class="footer-links">
@@ -101,16 +114,12 @@
     </div>
     <div class="site-footer__base">
       <p>© <span id="year">2026</span> Sam Rudd. All rights reserved.</p>
-      <p data-footer-tagline>Contemporary British landscape painter</p>
+      <p>Contemporary British landscape painter</p>
     </div>
   </div>
 </footer>
 
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-<script src="js/content.js"></script>
-<script src="js/visual-editing.js" defer></script>
-<script src="js/pages.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>
-<!-- build 20260818050228 -->

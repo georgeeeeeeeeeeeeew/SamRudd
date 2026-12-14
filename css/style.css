@@ -719,6 +719,11 @@ body[data-page='home'] .site-header[data-scrolled='false']:not(:has(.site-nav[da
   margin-bottom: var(--space-4);
 }
 
+/* An empty list (no courses or exhibitions yet) shows nothing, not a stray rule. */
+.listing:empty {
+  display: none;
+}
+
 .course-group {
   margin-bottom: var(--space-6);
 }

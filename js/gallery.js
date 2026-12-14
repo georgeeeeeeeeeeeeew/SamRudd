@@ -1,79 +1,40 @@
-/* Renders painting cards from Sanity and runs the lightbox.
-   Used by both the home page (featured works) and the gallery page.
+/* Renders painting cards and runs the full-screen viewer (the lightbox).
+   Used by both the home page (featured works) and the paintings page.
 
-   Paintings are read live, so whatever Sam saves is on the site as soon as
-   anyone reloads. There is no build step and nothing to wait for.
-
-   The trade-off is that the site now needs Sanity to be reachable. If the
-   request fails the page says so plainly and points at the contact page rather
-   than showing an empty gallery. */
+   The paintings are listed in content/paintings.json. To add, remove, reorder
+   or change a painting, edit that file (see AGENTS.md). If the file cannot be
+   read, the page says so plainly and points at the contact page rather than
+   showing an empty gallery. */
 
 (function () {
   'use strict';
 
-  var PROJECT = '3zrcphqr';
-  var DATASET = 'production';
-  // apicdn is the cached read endpoint: faster, and it is the one with the
-  // million-requests-a-month allowance rather than the smaller API one.
-  var API = 'https://' + PROJECT + '.apicdn.sanity.io/v2024-01-01/data/query/' + DATASET;
+  /* Every painting is listed in content/paintings.json, in the order they
+     appear on the site. Each one points at a folder of ready-made sizes:
+     images/paintings/<slug>/<slug>-<width>.jpg, plus a .webp of each. */
+  var DATA = 'content/paintings.json';
 
-  var FIELDS =
-    '{"slug":slug.current,title,year,medium,dimensions,series,featured,available,alt,' +
-    '"url":photo.asset->url,' +
-    '"width":photo.asset->metadata.dimensions.width,' +
-    '"height":photo.asset->metadata.dimensions.height,' +
-    '"lqip":photo.asset->metadata.lqip}';
-
-  /* Hidden paintings never leave Sanity. orderRank is the drag order set in
-     the studio: a lexicographic key, so ordering by it as a plain string is
-     correct and needs no secondary sort. */
-  var PUBLISHED = '*[_type=="painting" && draft != true]|order(orderRank)';
-
-  var QUERIES = {
-    all: PUBLISHED + FIELDS,
-    featured: '*[_type=="painting" && draft != true && featured == true]' +
-              '|order(orderRank)' + FIELDS
-  };
-
-  /* Delegates to content.js so the gallery goes through the same path as
-     everything else, including the stega-encoded client used in the preview.
-     Falls back to a plain request if content.js somehow is not loaded. */
-  function query(groq) {
-    if (window.SamRudd && window.SamRudd.query) {
-      return window.SamRudd.query(groq).then(function (r) { return r || []; });
-    }
-    return fetch(API + '?query=' + encodeURIComponent(groq), {cache: 'no-cache'})
+  function load() {
+    return fetch(DATA, {cache: 'no-cache'})
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
-      })
-      .then(function (body) { return body.result || []; });
+      });
   }
 
-  /* Sanity resizes on request, so a width is just a query parameter. No
-     pre-generated files, and every size is produced from the original. */
-  function imageUrl(p, width, format) {
-    return p.url + '?w=' + width + '&q=80&auto=format' +
-      (format ? '&fm=' + format : '');
-  }
-
-  var STEPS = [400, 800, 1200, 1600, 2000];
-
-  function widthsFor(p) {
-    // Never ask for more than the photograph actually has, or Sanity upscales.
-    var usable = STEPS.filter(function (w) { return w <= p.width; });
-    if (!usable.length || usable[usable.length - 1] < p.width) usable.push(p.width);
-    return usable;
+  function imageUrl(p, width, ext) {
+    return p.image + '-' + width + '.' + (ext || 'jpg');
   }
 
   function srcset(p, ext) {
-    return widthsFor(p)
+    return p.widths
       .map(function (w) { return imageUrl(p, w, ext) + ' ' + w + 'w'; })
       .join(', ');
   }
 
   function fallbackSrc(p) {
-    return imageUrl(p, Math.min(800, p.width), null);
+    var small = p.widths.filter(function (w) { return w <= 800; });
+    return imageUrl(p, small.length ? small[small.length - 1] : p.widths[0]);
   }
 
   function subtitle(p) {
@@ -89,20 +50,20 @@
   function buildPicture(p, sizes, eager) {
     var picture = document.createElement('picture');
 
+    var source = document.createElement('source');
+    source.type = 'image/webp';
+    source.srcset = srcset(p, 'webp');
+    source.sizes = sizes;
+    picture.appendChild(source);
+
     var img = document.createElement('img');
     img.src = fallbackSrc(p);
     img.srcset = srcset(p, null);
     img.sizes = sizes;
-    img.alt = p.alt || p.title;
+    img.alt = p.title + ', a painting by Sam Rudd';
     img.width = p.width;
     img.height = p.height;
     img.decoding = 'async';
-    if (p.lqip) {
-      // A tiny blurred version of the painting, inlined by Sanity, so there is
-      // never a blank rectangle waiting for the real file.
-      img.style.background = 'url(' + p.lqip + ') center / cover no-repeat';
-    }
-
     if (eager) {
       img.loading = 'eager';
       img.setAttribute('fetchpriority', 'high');
@@ -222,7 +183,7 @@
       nextBtn.disabled = index === items.length - 1;
 
       if (history.replaceState) {
-        var slug = (window.SamRudd && window.SamRudd.clean) ? window.SamRudd.clean(p.slug) : p.slug;
+        var slug = p.slug;
         history.replaceState(null, '', '#painting=' + slug);
       }
     }
@@ -300,7 +261,7 @@
       'The paintings could not be loaded just now. Please refresh, or ' +
       '<a class="link" href="contact.html">get in touch</a> and Sam will gladly send images of the current work.';
     grid.parentNode.insertBefore(p, grid.nextSibling);
-    if (window.console) console.error('Could not load paintings from Sanity:', reason);
+    if (window.console) console.error('Could not load the paintings:', reason);
   }
 
   /* How many cards to add each time. Drawing several hundred at once is slow
@@ -327,9 +288,9 @@
     var visible = [];      // what is currently in the grid, in order
     var lightbox = Lightbox();
 
-    /* The same choices as the Paintings dropdown in the menu, which links here
-       as paintings.html?show=<key>. `series` is the CMS category each matches;
-       "available" goes by the "Available to buy" tick box instead. */
+    /* The same choices as the menu, which links here as paintings.html?show=<key>.
+       `series` is the "category" each matches in content/paintings.json;
+       "available" goes by its "available": true instead. */
     var FILTERS = [
       {key: 'all', label: 'All'},
       {key: 'available', label: 'Available works'},
@@ -340,14 +301,8 @@
     var requested = new URLSearchParams(location.search).get('show');
     var active = FILTERS.filter(function (f) { return f.key === requested; })[0] || FILTERS[0];
 
-    /* Categories are compared and de-duplicated, so they must be stega-free:
-       in the preview each value carries invisible markers, which made nine
-       identical categories look like nine different ones and produced a filter
-       button for every painting. */
     function seriesOf(p) {
-      return (window.SamRudd && window.SamRudd.clean)
-        ? window.SamRudd.clean(p.series || '')
-        : (p.series || '');
+      return p.category || '';
     }
 
     function matching() {
@@ -370,7 +325,7 @@
     function updateChrome(shown, total) {
       if (moreBtn) {
         moreBtn.hidden = shown >= total;
-        moreBtn.textContent = window.SamRuddShowMoreLabel || 'Show more paintings';
+        moreBtn.textContent = 'Show more paintings';
       }
       if (countEl) {
         countEl.textContent = shown >= total
@@ -448,7 +403,7 @@
     if (match) {
       var list = matching();
       var target = list.findIndex(function (p) {
-        var slug = (window.SamRudd && window.SamRudd.clean) ? window.SamRudd.clean(p.slug) : p.slug;
+        var slug = p.slug;
         return slug === match[1];
       });
       if (target > -1) {
@@ -466,33 +421,18 @@
     var grid = document.querySelector('[data-gallery]');
     if (!grid) return;
 
-    // The home page asks only for the works it shows, rather than filtering a
-    // full download down to six.
-    var groq = grid.dataset.gallery === 'featured' ? QUERIES.featured : QUERIES.all;
+    // The home page shows only the paintings marked "featured".
+    var featuredOnly = grid.dataset.gallery === 'featured';
 
-    function load() {
-      return query(groq)
-        .then(function (paintings) {
-          if (!paintings.length) throw new Error('no paintings returned');
-          grid.textContent = '';
-          render(grid, paintings);
-        })
-        .catch(function (error) {
-          failed(grid, error);
-        });
-    }
-
-    load();
-
-    /* In the preview, redraw when anything changes. render() builds a fresh
-       lightbox each call, so drop the previous one first or they accumulate,
-       each with its own keydown listener. */
-    if (window.SamRudd && window.SamRudd.onContentChange) {
-      window.SamRudd.onContentChange(function () {
-        var stale = document.querySelector('.lightbox');
-        if (stale && stale.dataset.open !== 'true') stale.remove();
-        load();
+    load()
+      .then(function (paintings) {
+        if (featuredOnly) paintings = paintings.filter(function (p) { return p.featured; });
+        if (!paintings.length) throw new Error('no paintings listed');
+        grid.textContent = '';
+        render(grid, paintings);
+      })
+      .catch(function (error) {
+        failed(grid, error);
       });
-    }
   });
 })();

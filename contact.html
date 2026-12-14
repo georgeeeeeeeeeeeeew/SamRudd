@@ -66,9 +66,9 @@
 <main id="main">
 
   <section class="page-head shell">
-    <span class="eyebrow" data-page-eyebrow>Contact</span>
-    <h1 data-page-heading>Get in touch</h1>
-    <p class="lede" data-page-lede>For exhibition, press and other professional enquiries, please get in touch. Sam reads every message and usually replies within a few days.</p>
+    <span class="eyebrow">Contact</span>
+    <h1>Get in touch</h1>
+    <p class="lede">For exhibition, press and other professional enquiries, please get in touch. Sam reads every message and usually replies within a few days.</p>
   </section>
 
   <section class="shell" style="padding-bottom: var(--section-y)">
@@ -76,18 +76,18 @@
 
       <div class="contact-aside">
         <dl>
-          <dt data-contact-email-label>Email</dt>
-          <dd><a class="link" href="mailto:hello@samrudd.co.uk" data-contact-email="text">hello@samrudd.co.uk</a></dd>
+          <dt>Email</dt>
+          <dd><a class="link" href="mailto:hello@samrudd.co.uk">hello@samrudd.co.uk</a></dd>
 
           <!-- Add the studio location and visiting arrangements once confirmed. -->
-          <dt data-contact-studio-label>Studio</dt>
-          <dd data-contact-location>United Kingdom</dd>
+          <dt>Studio</dt>
+          <dd>United Kingdom</dd>
 
-          <dt data-contact-links-label>Elsewhere</dt>
-          <dd data-contact-links><a class="link" href="https://www.instagram.com/" rel="me noopener" target="_blank">Instagram</a></dd>
+          <dt>Elsewhere</dt>
+          <dd><a class="link" href="https://www.instagram.com/" rel="me noopener" target="_blank">Instagram</a></dd>
         </dl>
 
-        <p class="form-note" style="margin-top: var(--space-4)"><span data-contact-note>
+        <p class="form-note" style="margin-top: var(--space-4)"><span>
           For enquiries relating to the purchase or availability of paintings, please contact Sam's partnered gallery directly.</span>
         </p>
       </div>
@@ -95,17 +95,17 @@
       <div>
         <form id="contact-form" method="post" novalidate>
           <div class="field">
-            <label for="name" data-form-label="name">Your name</label>
+            <label for="name">Your name</label>
             <input type="text" id="name" name="name" autocomplete="name" required>
           </div>
 
           <div class="field">
-            <label for="email" data-form-label="email">Email address</label>
+            <label for="email">Email address</label>
             <input type="email" id="email" name="email" autocomplete="email" required>
           </div>
 
           <div class="field">
-            <label for="message" data-form-label="message">Message</label>
+            <label for="message">Message</label>
             <textarea id="message" name="message" required></textarea>
           </div>
 
@@ -115,11 +115,11 @@
             <input type="text" id="company" name="_gotcha" tabindex="-1" autocomplete="off">
           </div>
 
-          <button class="btn" type="submit" data-label="sendEnquiry">Send enquiry</button>
+          <button class="btn" type="submit">Send enquiry</button>
 
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
 
-          <p class="form-note" data-form-privacy>
+          <p class="form-note">
             Your name, email address and message are used only to reply to this enquiry. They are not added to a mailing list or shared with anyone.
           </p>
         </form>
@@ -134,9 +134,9 @@
   <div class="shell">
     <div class="site-footer__top">
       <div>
-        <h2 data-footer-heading>Enquiries welcome</h2>
-        <p class="site-footer__note" data-footer-note>For exhibition, press and other professional enquiries, please get in touch.</p>
-        <p style="margin-top: var(--space-3)"><a class="link-arrow" href="mailto:hello@samrudd.co.uk" data-contact-email data-label="emailDirect">Email directly</a></p>
+        <h2>Enquiries welcome</h2>
+        <p class="site-footer__note">For exhibition, press and other professional enquiries, please get in touch.</p>
+        <p style="margin-top: var(--space-3)"><a class="link-arrow" href="mailto:hello@samrudd.co.uk">Email directly</a></p>
       </div>
       <nav aria-label="Footer">
         <ul class="footer-links">
@@ -151,7 +151,7 @@
     </div>
     <div class="site-footer__base">
       <p>© <span id="year">2026</span> Sam Rudd. All rights reserved.</p>
-      <p data-footer-tagline>Contemporary British landscape painter</p>
+      <p>Contemporary British landscape painter</p>
     </div>
   </div>
 </footer>
@@ -164,12 +164,11 @@
      Until then the form falls back to opening the visitor's email app. */
   var ENDPOINT = '';
 
-  /* The address lives in Sanity so Sam can change it. This is the fallback
-     used until that request lands, and pages.js overwrites it via setEmail. */
+  /* Where enquiries go. If this changes, also change the two mailto: links
+     higher up this page (the address itself and "Email directly"). */
   var CONTACT_EMAIL = 'hello@samrudd.co.uk';
 
-  /* Wording the form says back to the visitor. These are the fallbacks; the
-     CMS values arrive a moment later and replace them. */
+  /* Wording the form says back to the visitor. */
   var MESSAGES = {
     incomplete: 'Please complete the highlighted fields before sending.',
     sending: 'Sending…',
@@ -177,15 +176,6 @@
     error: 'Sorry, that did not send. Please email'
   };
 
-  window.SamRuddContact = {
-    setEmail: function (address) { if (address) CONTACT_EMAIL = address; },
-    setMessages: function (next) {
-      if (!next) return;
-      if (next.success) MESSAGES.success = next.success;
-      if (next.error) MESSAGES.error = next.error;
-      if (next.incomplete) MESSAGES.incomplete = next.incomplete;
-    }
-  };
   var form = document.getElementById('contact-form');
   var status = document.getElementById('form-status');
   var button = form.querySelector('button[type="submit"]');
@@ -246,10 +236,6 @@
   });
 })();
 </script>
-<script src="js/content.js"></script>
-<script src="js/visual-editing.js" defer></script>
-<script src="js/pages.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>
-<!-- build 20260818050228 -->

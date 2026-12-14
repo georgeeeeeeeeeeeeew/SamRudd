@@ -66,9 +66,9 @@
 <main id="main">
 
   <section class="page-head shell">
-    <span class="eyebrow" data-page-eyebrow>Gallery</span>
-    <h1 data-page-heading>Paintings</h1>
-    <p class="lede" data-page-lede>A selection of paintings inspired by the British coast, countryside and landscape.</p>
+    <span class="eyebrow">Gallery</span>
+    <h1>Paintings</h1>
+    <p class="lede">A selection of paintings inspired by the British coast, countryside and landscape.</p>
   </section>
 
   <section class="shell" style="padding-bottom: var(--section-y)" aria-label="All paintings">
@@ -78,7 +78,7 @@
 
     <div class="gallery-more">
       <p class="gallery-count" data-gallery-count role="status" aria-live="polite"></p>
-      <button class="btn btn--quiet" type="button" data-gallery-more data-label="showMore" hidden>Show more paintings</button>
+      <button class="btn btn--quiet" type="button" data-gallery-more hidden>Show more paintings</button>
     </div>
     <noscript>
       <p class="lede" style="margin-top: var(--space-4)">
@@ -94,9 +94,9 @@
   <div class="shell">
     <div class="site-footer__top">
       <div>
-        <h2 data-footer-heading>Enquiries welcome</h2>
-        <p class="site-footer__note" data-footer-note>For exhibition, press and other professional enquiries, please get in touch.</p>
-        <p style="margin-top: var(--space-3)"><a class="link-arrow" href="contact.html" data-label="contact">Contact Sam</a></p>
+        <h2>Enquiries welcome</h2>
+        <p class="site-footer__note">For exhibition, press and other professional enquiries, please get in touch.</p>
+        <p style="margin-top: var(--space-3)"><a class="link-arrow" href="contact.html">Contact Sam</a></p>
       </div>
       <nav aria-label="Footer">
         <ul class="footer-links">
@@ -111,7 +111,7 @@
     </div>
     <div class="site-footer__base">
       <p>© <span id="year">2026</span> Sam Rudd. All rights reserved.</p>
-      <p data-footer-tagline>Contemporary British landscape painter</p>
+      <p>Contemporary British landscape painter</p>
     </div>
   </div>
 </footer>
@@ -119,17 +119,13 @@
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 
 <!-- Structured data for each painting, so the work can surface in image search.
-     Read from Sanity like everything else, and quietly skipped if that fails,
+     Read from content/paintings.json, and quietly skipped if that fails,
      since it is a bonus rather than something the page needs. -->
 <script>
 (function () {
-  var GROQ = '*[_type=="painting" && draft != true]{title,medium,year,' +
-    '"slug":slug.current,"url":photo.asset->url}';
-  fetch('https://3zrcphqr.apicdn.sanity.io/v2024-01-01/data/query/production?query=' +
-        encodeURIComponent(GROQ), {cache: 'no-cache'})
+  fetch('content/paintings.json', {cache: 'no-cache'})
     .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (body) {
-      var rows = body && body.result;
+    .then(function (rows) {
       if (!rows || !rows.length) return;
       var site = 'https://sam-rudd.moveconsultingpartners.com';
       var graph = rows.map(function (p) {
@@ -138,7 +134,7 @@
           "name": p.title,
           "artform": "Painting",
           "creator": { "@type": "Person", "name": "Sam Rudd" },
-          "image": p.url + '?w=1200&q=80',
+          "image": site + '/' + p.image + '-' + p.widths[p.widths.length - 1] + '.jpg',
           "url": site + '/paintings.html#painting=' + p.slug
         };
         if (p.medium) node.artMedium = p.medium;
@@ -153,11 +149,7 @@
     .catch(function () { /* never break the page for structured data */ });
 })();
 </script>
-<script src="js/content.js"></script>
-<script src="js/visual-editing.js" defer></script>
 <script src="js/gallery.js"></script>
-<script src="js/pages.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>
-<!-- build 20260818050228 -->

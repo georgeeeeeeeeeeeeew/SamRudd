@@ -78,16 +78,16 @@
 <main id="main">
 
   <section class="page-head shell">
-    <span class="eyebrow" data-page-eyebrow>About</span>
-    <h1 data-page-heading>Sam Rudd</h1>
-    <p class="lede" data-page-lede>Contemporary British landscape painter.</p>
+    <span class="eyebrow">About</span>
+    <h1>Sam Rudd</h1>
+    <p class="lede">Contemporary British landscape painter.</p>
   </section>
 
   <section class="shell" style="padding-bottom: var(--section-y)">
     <div class="split split--portrait">
       <!-- Standing in for a photograph of Sam until there is one: one of her own
            paintings. Swap this for a real studio or portrait photo when it exists. -->
-      <div class="split__media" data-reveal data-page-image>
+      <div class="split__media" data-reveal>
         <picture>
           <source type="image/webp" sizes="(max-width: 52rem) 92vw, (max-width: 82rem) 42vw, 481px" srcset="
             images/paintings/saint-sand-sea/saint-sand-sea-400.webp 400w,
@@ -103,9 +103,7 @@
       </div>
 
       <div class="prose" data-reveal>
-        <!-- Emptied and refilled from Sanity. Anything that must survive, such
-             as the link below, has to sit outside this element. -->
-        <div data-page-body>
+        <div>
           <p class="lede">Sam Rudd is a contemporary British landscape painter, drawing inspiration from the coast, countryside and places encountered along the way.</p>
 
           <p>Her paintings often begin with familiar scenes: boats pulled up on the sand, a church across the water, open fields and weathered hillsides. Rather than describing every detail, Sam works with loose marks, layered colour and memory to capture the character and atmosphere of a place.</p>
@@ -114,7 +112,7 @@
         </div>
 
         <p style="margin-top: var(--space-4)">
-          <a class="link-arrow" href="paintings.html" data-label="viewGallery">View the gallery</a>
+          <a class="link-arrow" href="paintings.html">View the gallery</a>
         </p>
       </div>
     </div>
@@ -126,9 +124,9 @@
   <div class="shell">
     <div class="site-footer__top">
       <div>
-        <h2 data-footer-heading>Enquiries welcome</h2>
-        <p class="site-footer__note" data-footer-note>For exhibition, press and other professional enquiries, please get in touch.</p>
-        <p style="margin-top: var(--space-3)"><a class="link-arrow" href="contact.html" data-label="contact">Contact Sam</a></p>
+        <h2>Enquiries welcome</h2>
+        <p class="site-footer__note">For exhibition, press and other professional enquiries, please get in touch.</p>
+        <p style="margin-top: var(--space-3)"><a class="link-arrow" href="contact.html">Contact Sam</a></p>
       </div>
       <nav aria-label="Footer">
         <ul class="footer-links">
@@ -143,16 +141,12 @@
     </div>
     <div class="site-footer__base">
       <p>© <span id="year">2026</span> Sam Rudd. All rights reserved.</p>
-      <p data-footer-tagline>Contemporary British landscape painter</p>
+      <p>Contemporary British landscape painter</p>
     </div>
   </div>
 </footer>
 
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-<script src="js/content.js"></script>
-<script src="js/visual-editing.js" defer></script>
-<script src="js/pages.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>
-<!-- build 20260818050228 -->
